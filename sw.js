@@ -1,4 +1,4 @@
-const CACHE_NAME = "tare-counter-v1";
+const CACHE_NAME = "tare-counter-v2";
 const APP_FILES = [
   "./",
   "./index.html",
