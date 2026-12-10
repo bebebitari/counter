@@ -26,7 +26,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 18px;
+    padding: 12px;
     background: #111827;
     color: white;
     font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
@@ -35,129 +35,126 @@ body {
 .app {
     width: 100%;
     max-width: 480px;
-    padding: 25px 18px;
+    padding: 20px 12px;
     background: #1f2937;
     border: 1px solid #374151;
-    border-radius: 24px;
+    border-radius: 22px;
     text-align: center;
-    box-shadow: 0 15px 40px #0005;
 }
 
 h1 {
-    font-size: 26px;
-    margin: 0 0 25px;
+    font-size: 22px;
+    margin: 0 0 20px;
 }
 
 .modes {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
 }
 
 .mode-card {
-    padding: 16px 9px;
-    border-radius: 17px;
+    min-width: 0;
+    padding: 14px 7px;
+    border-radius: 15px;
     background: #111827;
 }
 
 .mode-title {
-    color: #cbd5e1;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: bold;
-    margin-bottom: 14px;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    white-space: nowrap;
 }
 
 .label {
     color: #9ca3af;
-    font-size: 12px;
+    font-size: 10px;
 }
 
 .counter {
-    font-size: clamp(46px, 13vw, 62px);
+    font-size: clamp(38px, 11vw, 52px);
     font-weight: 800;
-    margin: 8px 0 14px;
+    margin: 8px 0 12px;
     font-variant-numeric: tabular-nums;
 }
 
 .buttons {
     display: flex;
-    justify-content: center;
-    gap: 10px;
+    gap: 7px;
+    width: 100%;
 }
 
-button {
+.counter-btn {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    font-size: 30px;
+    background: #374151;
+    color: white;
     border: none;
-    cursor: pointer;
-    border-radius: 12px;
-    font-weight: bold;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
+    border-radius: 11px;
 }
 
 button:active {
     transform: scale(0.95);
 }
 
-.counter-btn {
-    flex: 1;
-    height: 52px;
-    font-size: 29px;
-    background: #374151;
-    color: white;
-}
-
 .products {
-    margin-top: 12px;
-    font-size: 25px;
+    margin-top: 8px;
+    font-size: 23px;
     font-weight: bold;
     color: #34d399;
 }
 
 .total {
-    margin-top: 17px;
-    padding: 20px 12px;
-    border-radius: 16px;
+    margin-top: 13px;
+    padding: 16px 8px;
+    border-radius: 15px;
     background: #0b1220;
 }
 
 .total-number {
-    font-size: clamp(42px, 12vw, 54px);
-    font-weight: 800;
+    font-size: clamp(58px, 17vw, 76px);
+    font-weight: 900;
     color: #34d399;
-    margin: 5px 0;
+    margin: 4px 0;
+    line-height: 1.1;
     font-variant-numeric: tabular-nums;
 }
 
 .reset {
-    margin-top: 16px;
+    margin-top: 12px;
     width: 100%;
-    padding: 15px;
+    padding: 13px;
     background: #374151;
     color: white;
-    font-size: 15px;
+    font-size: 14px;
+    border: none;
+    border-radius: 12px;
 }
 
-.status {
-    margin-top: 12px;
-    color: #9ca3af;
-    font-size: 12px;
-    min-height: 18px;
-}
-
+.status,
 .keyboard {
-    margin-top: 15px;
-    color: #9ca3af;
-    font-size: 11px;
-    line-height: 1.8;
+    display: none;
 }
 
 @media(max-width: 360px) {
-    .app {
-        padding: 20px 12px;
+    .mode-title {
+        font-size: 11px;
     }
 
-    .modes {
-        gap: 8px;
+    .mode-card {
+        padding: 12px 5px;
+    }
+
+    .counter {
+        font-size: 36px;
+    }
+
+    .counter-btn {
+        height: 44px;
     }
 }
 </style>
