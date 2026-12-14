@@ -124,6 +124,42 @@ button:active {
     font-variant-numeric: tabular-nums;
 }
 
+.total-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    width: 100%;
+}
+
+.total-number {
+    flex: 1;
+    min-width: 0;
+    font-size: clamp(48px, 14vw, 72px);
+    font-weight: 900;
+    color: #34d399;
+    margin: 4px 0;
+    line-height: 1.1;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.total-btn {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    font-size: 30px;
+    background: #374151;
+    color: white;
+    border: none;
+    border-radius: 12px;
+}
+
+button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
 .reset {
     margin-top: 12px;
     width: 100%;
@@ -244,21 +280,21 @@ button:active {
 
     <!-- ЗАГАЛЬНИЙ РЕЗУЛЬТАТ -->
     <section class="total">
-
-        <div class="label">
-            ЗАГАЛЬНА КІЛЬКІСТЬ БЛОКІВ
+    
+        <div class="total-label">ВСЬОГО</div>
+    
+        <div class="total-controls">
+    
+            <button class="total-btn" onclick="changeTotal(-1)">−</button>
+    
+            <div class="total-number" id="totalProducts">0</div>
+    
+            <button class="total-btn" onclick="changeTotal(1)">+</button>
+    
         </div>
-
-        <div class="total-number" id="totalProducts">
-            0
-        </div>
-
-        <div class="label">
-            СУМА
-        </div>
-
+    
     </section>
-
+    
 
     <button class="reset" onclick="resetCounters()">
         ↻ Скинути обидва лічильники
@@ -283,6 +319,7 @@ const STORAGE_KEY = "tare-counter-state-v2";
 
 let tare27 = 0;
 let tare36 = 0;
+let totalAdjustment = 0;
 
 
 // ЗАВАНТАЖЕННЯ ЗБЕРЕЖЕНИХ ДАНИХ
@@ -304,7 +341,9 @@ function loadState() {
             if (Number.isInteger(saved.tare36) && saved.tare36 >= 0) {
                 tare36 = saved.tare36;
             }
-
+            if (Number.isInteger(saved.totalAdjustment)) {
+                totalAdjustment = saved.totalAdjustment;
+            }
             return;
         }
 
@@ -343,7 +382,8 @@ function saveState() {
             STORAGE_KEY,
             JSON.stringify({
                 tare27,
-                tare36
+                tare36,
+                totalAdjustment
             })
         );
 
@@ -380,8 +420,8 @@ function updateDisplay() {
         products36;
 
     document.getElementById("totalProducts").textContent =
-        products27 + products36;
-
+    products27 + products36 + totalAdjustment;
+    
     saveState();
 
 }
@@ -403,6 +443,10 @@ function changeTare(mode, amount) {
 
 }
 
+function changeTotal(amount) {
+    totalAdjustment = Math.max(0, totalAdjustment + amount);
+    updateDisplay();
+}
 
 // СКИДАННЯ ОБОХ ЛІЧИЛЬНИКІВ
 
@@ -466,6 +510,32 @@ if ("serviceWorker" in navigator &&
     });
 
 }
+
+// Заборона подвійного тапу та жестів масштабування
+
+document.addEventListener("gesturestart", function(e) {
+    e.preventDefault();
+});
+
+document.addEventListener("gesturechange", function(e) {
+    e.preventDefault();
+});
+
+document.addEventListener("gestureend", function(e) {
+    e.preventDefault();
+});
+
+let lastTouchEnd = 0;
+
+document.addEventListener("touchend", function(e) {
+    const now = Date.now();
+
+    if (now - lastTouchEnd <= 300) {
+        e.preventDefault();
+    }
+
+    lastTouchEnd = now;
+}, { passive: false });
 
 </script>
 
