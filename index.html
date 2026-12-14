@@ -156,6 +156,12 @@ button:active {
 }
 
 button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0;
+    line-height: 1;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
 }
@@ -451,14 +457,11 @@ function changeTotal(amount) {
 // СКИДАННЯ ОБОХ ЛІЧИЛЬНИКІВ
 
 function resetCounters() {
-
     tare27 = 0;
     tare36 = 0;
-
+    totalAdjustment = 0;
     updateDisplay();
-
 }
-
 
 // КЕРУВАННЯ КЛАВІАТУРОЮ
 
